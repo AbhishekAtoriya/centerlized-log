@@ -1,0 +1,22 @@
+filebeat.inputs:
+  - type: filestream
+    id: user-service-logs
+    enabled: true
+    paths:
+      - /mnt/data/centralized-logging-microservices/services/user-service/logs/app.log
+    parsers:
+      - ndjson:
+          overwrite_keys: true
+
+  - type: filestream
+    id: order-service-logs
+    enabled: true
+    paths:
+      - /mnt/data/centralized-logging-microservices/services/order-service/logs/app.log
+    parsers:
+      - ndjson:
+          overwrite_keys: true
+
+output.elasticsearch:
+  hosts: ["localhost:9200"]
+  protocol: "http"

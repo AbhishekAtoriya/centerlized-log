@@ -1,0 +1,13 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+
+logging:
+  level:
+    root: INFO
+    com.example.userservice: INFO
+  file:
+    name: logs/app.log
